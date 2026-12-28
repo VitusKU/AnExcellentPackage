@@ -34,72 +34,39 @@ class ExcellentModel(RandomInput):
     def sample(self, rng: np.random.Generator) -> Any
         return self.model(rng)
 
-class Normal: 
+class Normal(RandomInput): 
 
     def __init__(self, mean: float, std: float) -> None:
         self.mean = mean 
         self.std = std 
     def sample(self, rng: np.random.Generator) -> float:
         return rng.normal(self.mean, self.std)
-class Poisson: 
+class Poisson(RandomInput): 
     def __init__(self, paparameter:float) -> None:
         self.paparameter = paparameter
     def sample(self, rng: np.random.Generator) -> float:
         return rng.poisson(self.paparameter)
-class Uniform: 
+class Uniform(RandomInput): 
     def __init__(self, parameter:float, uncertainty:float) -> None:
         self.parameter = parameter
         self.uncertainty = uncertainty
     def sample(self, rng: np.random.Generator) -> float:
         return rng.uniform(self.parameter, self.uncertainty)
-
-def propagate(inputs: list[tuple], n_samples: int = 10_000) -> list[float]:
+#propagate function takes it everything from the classes 
+def propagate(inputs: list[RandomInput], n_sample: int = 10_000) -> list[float]:
+    """Function Porpagate
+        Arguments are from classes.
+        Which also have the type of function
+        n_sample are still on default 
+        Returning a list
+        """
     
-    
-    """
-    Function Propagate 
-        Propagate parameters into different disturbtion methods 
-        Arg:
-        Inputs: list[tuple], can be a tuple of one or two parameters wich is both integer and floats 
-        n_samples: int default = 10_000 how big you want your return to be 
-        Returns:
-            An array of each inputs tuple list it gets.
+    rng = np.random.default_rng()
+    sample = []
+    for random_input in inputs:
+        sample.append(random_input.sample(rng) for _ in range (n_sample))
+    return(sample) 
 
-        Example
-        
-        inputs = [
-            ("normal", 1, 1),
-            ("normal", 0.4, 0)
-        ]
-
-        sample1, sample2 = propagate(inputs)
-
-    
-    """
-    sumSamples = []
-    #The thing is split up into two different methods. One whit the normal disturbution and the other with the possion 
-    for Method, *params in inputs:
-        
-        rng = np.random.default_rng()
-        if(Method == "normal"):
-            parameter, uncertaintyParameter = params
-            sample = rng.normal(loc = parameter, scale = uncertaintyParameter, size=n_samples)
-        elif(Method == "possion"):
-            (parameter,) = params
-            sample = rng.poisson(lam = parameter, size = n_samples)
-        elif(Method == "constant"):
-            (parameter,) = params
-            sample = parameter
-        elif (Method == "empirilcal"):
-            (parameter,) = params
-            sample = rng.choice(a = parameter, size = n_samples)
-        elif(Method == "uniform"):
-            parameter, uncertaintyParameter = params
-            sample = rng.uniform(low=parameter,high= uncertaintyParameter, size = n_samples)
-        else:
-            print("Method did not match any of the type")
-        sumSamples.append(sample)
-    return sumSamples 
 #check if the x and y cordinates are inside the radius. 
 def ifInside(x : float, y:float, radius:float):
     return x**2 + y**2 <= radius**2

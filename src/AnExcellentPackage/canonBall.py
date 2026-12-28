@@ -1,6 +1,9 @@
 
 
+from collections.abc import Callable
+from typing import Any
 import numpy as np
+
 #The propageted function, with speed and angle for the canonball example
 def R_sample(theta: list [float], v:list [float], g : float) -> list[float]:
     return v**2 / g * np.sin(2 * theta)
@@ -8,12 +11,34 @@ def R_sample(theta: list [float], v:list [float], g : float) -> list[float]:
 def phtonsPair(n):
     return n * (n - 1)/2
 #Could be the new variable of change but for now a constant, returns an array 
+class RandomInput:
+    def sample(self, rng: np.random.Generator) -> Any:
+        ...
+
+class Constant(RandomInput):
+    def __init__(self, value: float) -> None:
+        self.value = value
+    def sample(self) -> float:
+        return self.value 
+class Empirical(RandomInput):
+    def __init__(self, value: list[float]) -> None:
+        self.value = value 
+    def sample(self, rng: np.random.Generator) -> float:
+        return rng.choice(self.value)
+#This takes and propagate everyting, 
+#This is also a subclass 
+class ExcellentModel(RandomInput):
+    def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
+        self.model = model 
+
+    def sample(self, rng: np.random.Generator) -> Any
+        return self.model(rng)
+
 class Normal: 
 
     def __init__(self, mean: float, std: float) -> None:
         self.mean = mean 
         self.std = std 
-
     def sample(self, rng: np.random.Generator) -> float:
         return rng.normal(self.mean, self.std)
 class Poisson: 

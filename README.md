@@ -16,9 +16,9 @@ In the terminal you need to do :
 git clone https://github.com/VitusKU/AnExcellentPackage.git 
 cd AnExcellentPackage
 conda activate "your chossen envoriment "
-pip install . "in the folder containing pyproject.toml"
+pip install .
 ```
-Now you can use the package
+Now you can use the package, remmember to make the pip install while you are inside the folder you cloned, it is important that it have the file: pyproject.toml
 
 ## Main API
 Every inputs is to propagate function is a subclass of "RandomInput", which all have the method of "sample(rng)"

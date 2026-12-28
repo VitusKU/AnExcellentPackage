@@ -8,6 +8,25 @@ def R_sample(theta: list [float], v:list [float], g : float) -> list[float]:
 def phtonsPair(n):
     return n * (n - 1)/2
 #Could be the new variable of change but for now a constant, returns an array 
+class Normal: 
+
+    def __init__(self, mean: float, std: float) -> None:
+        self.mean = mean 
+        self.std = std 
+
+    def sample(self, rng: np.random.Generator) -> float:
+        return rng.normal(self.mean, self.std)
+class Poisson: 
+    def __init__(self, paparameter:float) -> None:
+        self.paparameter = paparameter
+    def sample(self, rng: np.random.Generator) -> float:
+        return rng.poisson(self.paparameter)
+class Uniform: 
+    def __init__(self, parameter:float, uncertainty:float) -> None:
+        self.parameter = parameter
+        self.uncertainty = uncertainty
+    def sample(self, rng: np.random.Generator) -> float:
+        return rng.uniform(self.parameter, self.uncertainty)
 
 def propagate(inputs: list[tuple], n_samples: int = 10_000) -> list[float]:
     

@@ -18,7 +18,7 @@ class RandomInput:
 class Constant(RandomInput):
     def __init__(self, value: float) -> None:
         self.value = value
-    def sample(self) -> float:
+    def sample(self, rng: np.random.Generator) -> float:
         return self.value 
 class Empirical(RandomInput):
     def __init__(self, value: list[float]) -> None:
@@ -31,7 +31,7 @@ class ExcellentModel(RandomInput):
     def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
         self.model = model 
 
-    def sample(self, rng: np.random.Generator) -> Any
+    def sample(self, rng: np.random.Generator) -> Any:
         return self.model(rng)
 
 class Normal(RandomInput): 
@@ -64,7 +64,7 @@ def propagate(inputs: list[RandomInput], n_sample: int = 10_000) -> list[float]:
     rng = np.random.default_rng()
     sample = []
     for random_input in inputs:
-        sample.append(random_input.sample(rng) for _ in range (n_sample))
+        sample.append(np.array([random_input.sample(rng) for _ in range(n_sample)]))
     return(sample) 
 
 #check if the x and y cordinates are inside the radius. 

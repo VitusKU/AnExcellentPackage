@@ -9,21 +9,51 @@ Like normal, poisson ect
 It allows to make simulations, of big samples disturbutions 
 
 ## Installation
-Clone to a folder from github. 
-Acivate your conda, if you want to make a virtuel enviroment 
-pip install the folder from the src
+You need python 3.10 and numpy 2.5.4
+
+In the terminal you need to do :
+```bash
+git clone https://github.com/VitusKU/AnExcellentPackage.git 
+cd AnExcellentPackage
+conda activate "your chossen envoriment "
+pip install . "in the folder containing pyproject.toml"
+```
 Now you can use the package
 
 ## Main API
-write a little overview of the main things the user would interact with from your package:
-- what is your equivalent of the `RandomInput` blueprint?
-- what kinds of inputs do you provide and what do they do?
-- what is your propagation function and how does it work?
+Every inputs is to propagate function is a subclass of "RandomInput", which all have the method of "sample(rng)"
 
-## Minimal Example
-construct a little coding example that shows your user how to quickly get started in practice.
-Put it in a code-block to render nicely such as:
-"```python
-from yourpackage import ...
+Input Types: 
+- Constant(value) | Retruns the same value
+- Empirical(values) | Returns a random number from observations 
+- ExcellentModel(function) | Use function of rng, which stand for random geneartion, which is from numpy
+- Normal(mean, std) | Normal distribution 
+- Poisson(parameter) | Poisson distribution
+- Uniform(parameter, uncetarny) | Uniform distribution
+
+propagate(inputs, n_samples = 10_000)
+Propagate have n_samples so each default does it 10_000 times, returns an list of each. 
+
 # your example ...
-```"
+```python
+import AnExcellentPackage as ap
+import numpy as np
+inputs = [
+    ap.Normal(1.5, 1),
+    ap.Poisson(1)
+]
+
+sample_normal, sample_Poisson = ap.propagate(inputs)
+
+R_mean = np.mean(sample_normal)
+R_std = np.std(sample_normal)
+
+P_mean = np.mean(sample_Poisson)
+
+print(f"Normal: {R_mean: 2f} ± {R_std:.2f}")
+print(f"Poisson: {P_mean: 2f} ")
+## It will change a little bit everytime it is being used 
+# But it can look something like this:
+# Normal: 1.50 ± 0.99
+# Poisson: 1.00
+```
